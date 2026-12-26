@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "Please cite Richard Schreier's Delta Sigma Toolbox and identify the exact Rust revision used in your work."
+type: software
+license: MPL-2.0
+repository-code: "https://github.com/analogjedi/schreier-delsig-rs"
+title: "Rust port of Richard Schreier’s Delta Sigma Toolbox"
+version: "0.2.0"
+authors:
+  - name: "analogjedi"
+    website: "https://github.com/analogjedi"
+preferred-citation:
+  type: software
+  authors:
+    - family-names: Schreier
+      given-names: Richard
+  title: "Delta Sigma Toolbox"
+  url: "https://www.mathworks.com/matlabcentral/fileexchange/19-delta-sigma-toolbox"
+references:
+  - type: book
+    title: "Understanding Delta-Sigma Data Converters"
+    authors:
+      - family-names: Schreier
+        given-names: Richard
+      - family-names: Temes
+        given-names: "Gabor C."
+    year: 2005
+    edition: "1"
+    isbn: "9780471465850"
+  - type: book
+    title: "Understanding Delta-Sigma Data Converters"
+    authors:
+      - family-names: Pavan
+        given-names: Shanthi
+      - family-names: Schreier
+        given-names: Richard
+      - family-names: Temes
+        given-names: "Gabor C."
+    year: 2017
+    edition: "2"
+    isbn: "9781119258278"
+    doi: "10.1002/9781119258308"

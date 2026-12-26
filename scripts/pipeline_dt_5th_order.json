@@ -1,0 +1,69 @@
+{
+  "steps": [
+    {
+      "id": "ntf",
+      "op": "synthesizeNTF",
+      "args": {
+        "order": 5,
+        "osr": 32,
+        "opt": 1,
+        "H_inf": 1.5,
+        "f0": 0.0
+      }
+    },
+    {
+      "id": "real",
+      "op": "realizeNTF",
+      "args": {
+        "ntf": "$ntf.ntf",
+        "form": "CRFB"
+      }
+    },
+    {
+      "id": "scale",
+      "op": "scaleABCD",
+      "args": {
+        "ABCD": "$real.ABCD",
+        "nlev": 2,
+        "xlim": 1.0,
+        "N_sim": 16384
+      }
+    },
+    {
+      "id": "coeffs",
+      "op": "mapABCD",
+      "args": {
+        "ABCD": "$scale.ABCD",
+        "form": "CRFB"
+      }
+    },
+    {
+      "id": "tf_verify",
+      "op": "calculateTF",
+      "args": {
+        "ABCD": "$scale.ABCD",
+        "k": 1.0
+      }
+    },
+    {
+      "id": "snr",
+      "op": "simulateSNR",
+      "args": {
+        "ABCD": "$scale.ABCD",
+        "osr": 32,
+        "nlev": 2,
+        "amp": [-80, -60, -40, -20, -10, -6, -4, -3, -2, -1],
+        "k": 13
+      }
+    },
+    {
+      "id": "pred",
+      "op": "predictSNR",
+      "args": {
+        "ntf": "$tf_verify.ntf",
+        "osr": 32,
+        "amp": [-80, -60, -40, -20, -10, -6, -4, -3, -2, -1]
+      }
+    }
+  ]
+}
